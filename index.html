@@ -8,19 +8,26 @@
   <meta property="og:title" content="Syed Ali Hassan — Studio by Syed" />
   <meta property="og:description" content="Quiet luxury to playful expression. Hand-illustrated brand identities, packaging suites, custom logos, and editorial design." />
   <meta property="og:type" content="website" />
-  <meta name="theme-color" content="#0c0d0a" />
+  <meta name="theme-color" content="#090a07" />
+  <link rel="icon" type="image/png" href="assets/s_logo_cream_sm.png" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Instrument+Serif:ital@0;1&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
 
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
+  <!-- Subtle ambient olive & champagne moving gradient field -->
+  <div class="ambient-aura" aria-hidden="true">
+    <span class="ambient-aura__orb ambient-aura__orb--1"></span>
+    <span class="ambient-aura__orb ambient-aura__orb--2"></span>
+  </div>
+
   <!-- Subtle archival paper grain overlay (zero-lag static SVG data URI) -->
   <div class="paper-grain" aria-hidden="true"></div>
 
-  <!-- Razor-thin antique olive scroll progress indicator -->
+  <!-- Razor-thin olive & champagne scroll progress indicator -->
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
 
   <!-- Lightweight Custom Cursor (fine pointer desktops only) -->
@@ -42,7 +49,7 @@
   <!-- Smooth Route Transition Curtain -->
   <div class="page-panel" id="pagePanel" aria-hidden="true"></div>
 
-  <!-- Persistent Header / Navbar -->
+  <!-- Persistent Glass Header / Navbar -->
   <header class="layout__header" id="siteHeader">
     <nav class="navbar" aria-label="Primary navigation">
       <a href="#/" class="navbar__logo" data-route="/" aria-label="Syed Ali Hassan — Home">
@@ -56,6 +63,8 @@
         <li><a href="#/about" class="nav-link rolling-link" data-route="/about" data-nav="about">ABOUT</a></li>
         <li><a href="#/contact" class="nav-link rolling-link" data-route="/contact" data-nav="contact">CONTACT</a></li>
       </ul>
+
+      <a href="#/contact" data-route="/contact" class="navbar__cta rolling-link">INQUIRE</a>
 
       <button type="button" class="navbar__burger" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
         <span></span><span></span>
@@ -109,11 +118,6 @@
       <img id="lightboxImg" src="" alt="" />
       <figcaption id="lightboxCaption"></figcaption>
     </figure>
-  </div>
-
-  <!-- Floating Services / Next-Project Thumbnail (desktop only) -->
-  <div class="hover-float" id="hoverFloat" aria-hidden="true">
-    <img id="hoverFloatImg" src="" alt="" />
   </div>
 
   <script src="data.js"></script>

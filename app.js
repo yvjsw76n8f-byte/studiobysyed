@@ -16,8 +16,6 @@
   const burgerBtn = document.getElementById('burgerBtn');
   const mobileMenu = document.getElementById('mobileMenu');
   const pagePanel = document.getElementById('pagePanel');
-  const hoverFloat = document.getElementById('hoverFloat');
-  const hoverFloatImg = document.getElementById('hoverFloatImg');
   const lightbox = document.getElementById('lightbox');
   const lightboxImg = document.getElementById('lightboxImg');
   const lightboxCaption = document.getElementById('lightboxCaption');
@@ -46,21 +44,21 @@
       .join('')}</span>`;
   }
 
-  /* Curved Archival Horizon Divider (.bend-rim) — Olive & Bone */
+  /* Curved Archival Horizon Divider (.bend-rim) — Olive, Champagne & Bone */
   function bendRim(idSuffix) {
     return `
       <div class="bend-rim" aria-hidden="true">
         <svg viewBox="0 0 1440 72" preserveAspectRatio="none" xmlns="http://www.w3.org/2000/svg">
           <defs>
             <linearGradient id="rimGrad-${idSuffix}" x1="0%" y1="0%" x2="100%" y2="0%">
-              <stop offset="0%" stop-color="#94a34d" stop-opacity="0" />
-              <stop offset="28%" stop-color="#94a34d" stop-opacity="0.55" />
-              <stop offset="50%" stop-color="#ece8dc" stop-opacity="0.72" />
-              <stop offset="72%" stop-color="#94a34d" stop-opacity="0.55" />
-              <stop offset="100%" stop-color="#94a34d" stop-opacity="0" />
+              <stop offset="0%" stop-color="#9ca955" stop-opacity="0" />
+              <stop offset="25%" stop-color="#9ca955" stop-opacity="0.52" />
+              <stop offset="50%" stop-color="#d8b982" stop-opacity="0.82" />
+              <stop offset="75%" stop-color="#9ca955" stop-opacity="0.52" />
+              <stop offset="100%" stop-color="#9ca955" stop-opacity="0" />
             </linearGradient>
           </defs>
-          <path d="M0,68 Q720,4 1440,68 L1440,72 L0,72 Z" fill="#0c0d0a" />
+          <path d="M0,68 Q720,4 1440,68 L1440,72 L0,72 Z" fill="#090a07" />
           <path d="M0,68 Q720,4 1440,68" fill="none" stroke="url(#rimGrad-${idSuffix})" stroke-width="1.5" />
         </svg>
       </div>`;
@@ -147,8 +145,11 @@
 
   /* ================= VIEW: HOME ================= */
   function viewHome() {
-    const marqueeLogosA = [...DATA.logos.slice(0, 7), ...DATA.logos.slice(0, 7), ...DATA.logos.slice(0, 7)];
-    const marqueeLogosB = [...DATA.logos.slice(7), ...DATA.logos.slice(7), ...DATA.logos.slice(7)];
+    const mid = Math.ceil(DATA.logos.length / 2);
+    const halfA = DATA.logos.slice(0, mid);
+    const halfB = DATA.logos.slice(mid);
+    const marqueeLogosA = [...halfA, ...halfA, ...halfA];
+    const marqueeLogosB = [...halfB, ...halfB, ...halfB];
 
     const featuredCards = DATA.caseStudies
       .map(
@@ -175,7 +176,7 @@
     const servicesHtml = DATA.services
       .map(
         (s, idx) => `
-      <div class="service-row ${idx === 0 ? 'is-open' : ''}" data-preview="${s.preview}">
+      <div class="service-row ${idx === 0 ? 'is-open' : ''}">
         <button type="button" class="service-row__trigger" aria-expanded="${idx === 0 ? 'true' : 'false'}">
           <span class="service-row__num">${s.num}</span>
           <span class="service-row__title">${rollingText(s.title)}</span>
@@ -183,9 +184,14 @@
         </button>
         <div class="service-row__panel">
           <div class="service-row__body">
-            <p class="service-row__desc">${escapeHtml(s.desc)}</p>
-            <div class="service-row__tags">
-              ${s.tags.map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('')}
+            <div class="service-row__copy">
+              <p class="service-row__desc">${escapeHtml(s.desc)}</p>
+              <div class="service-row__tags">
+                ${s.tags.map((t) => `<span class="tag-pill">${escapeHtml(t)}</span>`).join('')}
+              </div>
+            </div>
+            <div class="service-row__thumb">
+              <img src="${s.preview}" alt="${escapeHtml(s.title)} showcase" loading="lazy" />
             </div>
           </div>
         </div>
@@ -195,35 +201,55 @@
 
     return `
       <div class="page-surface">
-        <!-- Hero: Centered Editorial Hierarchy (Zero Featured Logo/Face) -->
-        <section class="hero" aria-label="Introduction">
+        <!-- Hero: Moving Olive & Champagne Aurora + Editorial Typography + Glass Bar -->
+        <section class="hero" id="heroSection" aria-label="Introduction">
+          <div class="hero__aurora" aria-hidden="true">
+            <span class="hero__blob hero__blob--olive"></span>
+            <span class="hero__blob hero__blob--champagne"></span>
+            <span class="hero__blob hero__blob--moss"></span>
+            <span class="hero__spotlight" id="heroSpotlight"></span>
+          </div>
+          <div class="hero__vignette" aria-hidden="true"></div>
+
           <div class="hero__content">
-            <p class="hero__kicker hero-enter">Syed Ali Hassan &middot; ${DATA.owner.year}</p>
+            <p class="hero__kicker hero-enter">Syed Ali Hassan &nbsp;&mdash;&nbsp; Studio by Syed</p>
             <h1 class="hero__title hero-enter hero-enter--d1">
-              <span>BRAND IDENTITY</span>
-              <span class="hero__accent-line">PACKAGING DESIGN</span>
-              <span>VISUAL ARTIST</span>
+              <span class="hero__row">
+                <span>CRAFTING</span>
+                <em class="hero__serif hero__shimmer">timeless</em>
+              </span>
+              <span class="hero__row">
+                <span class="hero__shimmer-olive">BRAND IDENTITY</span>
+              </span>
+              <span class="hero__row">
+                <em class="hero__amp">&amp;</em>
+                <span>PACKAGING</span>
+              </span>
             </h1>
             <p class="hero__desc-line hero-enter hero-enter--d2">
-              Hand-illustrated brand worlds rooted in quiet luxury, museum-archive restraint, and zero templates.
+              Hand-illustrated brand identities, tactile packaging suites, and custom logos drawn completely from scratch &mdash; zero templates, pure craft.
             </p>
             <div class="hero__actions hero-enter hero-enter--d3">
               <a href="#/work" data-route="/work" class="pill-btn pill-btn--solid rolling-link">${rollingText('EXPLORE WORK →')}</a>
-              <a href="#/contact" data-route="/contact" class="pill-btn rolling-link">${rollingText('INQUIRE')}</a>
+              <a href="#/contact" data-route="/contact" class="pill-btn pill-btn--glass rolling-link">${rollingText('START A PROJECT')}</a>
             </div>
           </div>
 
-          <div class="hero__meta">
+          <div class="hero__meta hero-enter hero-enter--d3">
             <a href="${DATA.owner.instagram}" target="_blank" rel="noopener" class="hero__handle">${DATA.owner.handle}</a>
             <span class="hero__dot" aria-hidden="true"></span>
-            <span class="hero__sub">Bilingual: English &amp; Urdu</span>
+            <span class="hero__sub">30+ Businesses</span>
+            <span class="hero__dot" aria-hidden="true"></span>
+            <span class="hero__sub">50+ Clients</span>
+            <span class="hero__dot hero__dot--hide-sm" aria-hidden="true"></span>
+            <button type="button" class="hero__scroll-btn" id="heroScrollBtn" aria-label="Scroll to introduction">SCROLL ↓</button>
           </div>
         </section>
 
         ${bendRim('hero')}
 
         <!-- Editorial Intro (Smooth Scroll Word-Reveal) -->
-        <section class="intro">
+        <section class="intro" id="introSection">
           <p class="intro__text" id="introWords">
             ${wordRevealHtml(
               "I'm Syed. I craft quiet luxury identities, expressive packaging worlds, and custom logos drawn completely by hand — zero templates, every project built as a standalone piece of art.",
@@ -271,18 +297,18 @@
           </div>
 
           <div class="home-works__cta">
-            <a href="#/work" data-route="/work" class="pill-btn rolling-link">${rollingText('SEE ALL WORK →')}</a>
+            <a href="#/work" data-route="/work" class="pill-btn pill-btn--glass rolling-link">${rollingText('SEE ALL WORK →')}</a>
           </div>
         </section>
 
-        <!-- 4 Signature Case Studies Grid -->
+        <!-- Signature Case Studies Grid (6 Balanced Projects) -->
         <section class="featured-preview">
           <div class="section-head">
             <div>
-              <p class="eyebrow">Selected Case Studies</p>
-              <h2 class="section-title">BRAND WORLDS</h2>
+              <p class="eyebrow">Selected Case Studies &mdash; 01 to 0${DATA.caseStudies.length}</p>
+              <h2 class="section-title">FEATURED WORK</h2>
             </div>
-            <a href="#/archive" data-route="/archive" class="pill-btn rolling-link">${rollingText('POSTS & COVERS →')}</a>
+            <a href="#/archive" data-route="/archive" class="pill-btn pill-btn--glass rolling-link">${rollingText('POSTS & COVERS →')}</a>
           </div>
           <div class="case-grid">${featuredCards}</div>
         </section>
@@ -303,7 +329,7 @@
           </div>
         </section>
 
-        <!-- Services Accordion -->
+        <!-- Services Accordion (Inline Preview — Zero Cut-Off Overlay) -->
         <section class="services" id="servicesSection">
           <div class="services__header">
             <p class="eyebrow">What I Do</p>
@@ -433,7 +459,8 @@
             .join('')}
         </section>
 
-        <a href="#/work/${next.slug}" data-route="/work/${next.slug}" class="next-project" data-preview="${next.cover}">
+        <a href="#/work/${next.slug}" data-route="/work/${next.slug}" class="next-project">
+          <span class="next-project__thumb"><img src="${next.cover}" alt="${escapeHtml(next.title)} preview" loading="lazy" /></span>
           <div>
             <p class="eyebrow">Next Case Study</p>
             <h2 class="next-project__title">${escapeHtml(next.title)} →</h2>
@@ -489,7 +516,7 @@
           <div style="max-width:960px;">
             <p class="eyebrow">About &middot; Artist / Designer</p>
             <h1 class="subpage-h1">SYED ALI<br />HASSAN</h1>
-            <p class="subpage-lead">Bilingual in English &amp; Urdu. Grounded in Fine Arts. Building original brand worlds from scratch in Procreate.</p>
+            <p class="subpage-lead">Grounded in Fine Arts. Building original brand identities, packaging suites, and custom logos from scratch in Procreate.</p>
           </div>
         </section>
 
@@ -522,9 +549,10 @@
               <span class="phone-demo__title">STUDIO EXPLORER</span>
               <span class="tag-pill">Procreate</span>
             </div>
-            <div class="phone-demo__tabs">
-              <button type="button" class="phone-tab is-active" data-mood="luxury">Quiet Luxury</button>
-              <button type="button" class="phone-tab" data-mood="playful">Playful Bold</button>
+            <div class="phone-demo__tabs phone-demo__tabs--3">
+              <button type="button" class="phone-tab is-active" data-mood="luxury">Luxury</button>
+              <button type="button" class="phone-tab" data-mood="playful">Playful</button>
+              <button type="button" class="phone-tab" data-mood="tech">Modern Tech</button>
             </div>
             <div class="phone-demo__preview" id="moodPreview" style="background:linear-gradient(135deg,#2b070b,#5e1018);color:#f3e8d4;">
               <h4 id="moodTitle">MAISON MARQUISE</h4>
@@ -590,7 +618,7 @@
           <div>
             <p class="eyebrow">Start a Conversation</p>
             <h1 class="subpage-h1">LET'S<br />CONNECT</h1>
-            <p class="subpage-lead">Available for brand identity systems, artisanal packaging suites, custom logo marks, book covers, and creative collaborations — English or Urdu.</p>
+            <p class="subpage-lead">Available for brand identity systems, artisanal packaging suites, custom logo marks, book covers, and creative collaborations worldwide.</p>
 
             <div class="contact-cards">
               <div class="contact-card">
@@ -787,10 +815,6 @@
       if (cursorLabel) {
         cursorLabel.style.transform = `translate3d(${x}px, ${y}px, 0)`;
       }
-      if (hoverFloat.classList.contains('is-visible')) {
-        hoverFloat.style.left = x + 150 + 'px';
-        hoverFloat.style.top = y - 16 + 'px';
-      }
     }, { passive: true });
 
     document.addEventListener('mouseover', (e) => {
@@ -817,11 +841,40 @@
   function hydrateView() {
     activeCleanup.forEach((fn) => fn());
     activeCleanup = [];
-    hoverFloat.classList.remove('is-visible');
     odometerPlayed = false;
 
     const btt = document.getElementById('backToTopBtn');
     if (btt) btt.addEventListener('click', () => window.scrollTo({ top: 0, behavior: 'smooth' }));
+
+    const heroScrollBtn = document.getElementById('heroScrollBtn');
+    if (heroScrollBtn) {
+      heroScrollBtn.addEventListener('click', () => {
+        const target = document.getElementById('introSection');
+        if (target) target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      });
+    }
+
+    // Subtle mouse-tracking aurora spotlight on hero (desktop fine pointers)
+    const heroSection = document.getElementById('heroSection');
+    const heroSpotlight = document.getElementById('heroSpotlight');
+    if (heroSection && heroSpotlight && window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+      const onHeroMove = (e) => {
+        const r = heroSection.getBoundingClientRect();
+        const px = e.clientX - r.left;
+        const py = e.clientY - r.top;
+        heroSpotlight.style.opacity = '1';
+        heroSpotlight.style.transform = `translate3d(${px}px, ${py}px, 0) translate(-50%, -50%)`;
+      };
+      const onHeroLeave = () => {
+        heroSpotlight.style.opacity = '0';
+      };
+      heroSection.addEventListener('mousemove', onHeroMove, { passive: true });
+      heroSection.addEventListener('mouseleave', onHeroLeave);
+      activeCleanup.push(() => {
+        heroSection.removeEventListener('mousemove', onHeroMove);
+        heroSection.removeEventListener('mouseleave', onHeroLeave);
+      });
+    }
 
     // Lightbox triggers
     main.querySelectorAll('[data-lightbox]').forEach((btn) => {
@@ -879,34 +932,6 @@
       }
     }
 
-    // Hero Signature 'S' Olive Brush Spotlight Hover / Touch
-    const sigil = document.getElementById('heroSigil');
-    if (sigil) {
-      const updateSpot = (clientX, clientY, radius) => {
-        const stage = sigil.querySelector('.sigil-stage');
-        if (!stage) return;
-        const r = stage.getBoundingClientRect();
-        sigil.style.setProperty('--mx', clientX - r.left + 'px');
-        sigil.style.setProperty('--my', clientY - r.top + 'px');
-        sigil.style.setProperty('--r', radius + 'px');
-      };
-      const onMove = (e) => updateSpot(e.clientX, e.clientY, 130);
-      const onTouch = (e) => {
-        if (e.touches[0]) updateSpot(e.touches[0].clientX, e.touches[0].clientY, 120);
-      };
-      const onLeave = () => sigil.style.setProperty('--r', '0px');
-      sigil.addEventListener('mousemove', onMove);
-      sigil.addEventListener('touchmove', onTouch, { passive: true });
-      sigil.addEventListener('mouseleave', onLeave);
-      sigil.addEventListener('touchend', onLeave);
-      activeCleanup.push(() => {
-        sigil.removeEventListener('mousemove', onMove);
-        sigil.removeEventListener('touchmove', onTouch);
-        sigil.removeEventListener('mouseleave', onLeave);
-        sigil.removeEventListener('touchend', onLeave);
-      });
-    }
-
     // Services Accordion + Floating Preview
     main.querySelectorAll('.service-row').forEach((row) => {
       const trigger = row.querySelector('.service-row__trigger');
@@ -922,26 +947,8 @@
         }
       });
 
-      const prev = row.getAttribute('data-preview');
-      if (prev) {
-        row.addEventListener('mouseenter', () => {
-          hoverFloatImg.src = prev;
-          hoverFloat.classList.add('is-visible');
-        });
-        row.addEventListener('mouseleave', () => hoverFloat.classList.remove('is-visible'));
-      }
-    });
 
-    // Next Project hover preview
-    const nextProj = main.querySelector('.next-project[data-preview]');
-    if (nextProj) {
-      const src = nextProj.getAttribute('data-preview');
-      nextProj.addEventListener('mouseenter', () => {
-        hoverFloatImg.src = src;
-        hoverFloat.classList.add('is-visible');
-      });
-      nextProj.addEventListener('mouseleave', () => hoverFloat.classList.remove('is-visible'));
-    }
+    });
 
     // Archive filter buttons
     const filterBtns = main.querySelectorAll('.filter-btn');
@@ -976,6 +983,13 @@
           title: 'MELT DOWN × PULP',
           desc: 'High-energy retro typography, hand-drawn organic icons, bold fruit/dessert palettes built to pop on shelf.',
           swatches: ['#4D2A8A', '#FF6678', '#C9E74B', '#D2F1FE']
+        },
+        tech: {
+          bg: 'linear-gradient(135deg,#09120e,#127c53)',
+          color: '#eefbf4',
+          title: 'CAPIENT',
+          desc: 'Sharp isometric geometry, clean sans wordmarks, and high-contrast emerald gradients engineered for App Store standout.',
+          swatches: ['#050505', '#1CC880', '#6BF0B4', '#FFFFFF']
         }
       };
       moodTabs.forEach((tab) => {

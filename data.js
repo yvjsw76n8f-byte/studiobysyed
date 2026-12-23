@@ -10,13 +10,12 @@ window.PORTFOLIO = {
     email: 'syed.alih@icloud.com',
     phone: '+92 313 1187862',
     phoneHref: 'tel:+923131187862',
-    languages: 'English & Urdu',
     logoCream: 'assets/s_logo_cream.png',
     logoOlive: 'assets/s_logo_olive.png',
     logoSm: 'assets/s_logo_cream_sm.png',
     procreateImg: 'assets/procreate_setup.jpg',
     bioLead:
-      'With a strong foundation established during my O-Level Fine Arts degree and currently advancing through my A-Levels, my journey into graphic design is an extension of a lifelong passion for creating art. Operating bilingually in English and Urdu, I collaborate with clients to build visual stories that resonate across different audiences.',
+      'With a strong foundation established during my O-Level Fine Arts degree and currently advancing through my A-Levels, my journey into graphic design is an extension of a lifelong passion for creating art. I collaborate with founders and brands to build distinct visual stories that leave a lasting impression.',
     bioPhilosophy:
       'My design philosophy is rooted in quiet luxury — I gravitate toward minimal, museum-archive aesthetics and expressive, yet refined, typography. I believe in authenticity over automation; I do not use templates. From high-end packaging suites for artisanal brands to retro-inspired visual identities, every element is illustrated and designed entirely from the ground up using Procreate. This hands-on, from-scratch approach ensures that every project is not just a commercial design, but a standalone piece of art.',
     brandingPhilosophy:
@@ -24,10 +23,10 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { value: 5, suffix: '+', label: 'Brand Worlds', sub: 'Full identity & packaging suites' },
-    { value: 14, suffix: '+', label: 'Custom Logos', sub: 'Hand-drawn marks & monograms' },
-    { value: 100, suffix: '%', label: 'Original Craft', sub: 'Zero templates — built in Procreate' },
-    { value: 2, suffix: '', label: 'Languages', sub: 'Bilingual in English & Urdu' }
+    { value: 30, suffix: '+', label: 'Businesses Maintained', sub: 'Ongoing visual care & brand direction' },
+    { value: 50, suffix: '+', label: 'Happy Clients', sub: 'Trusted by founders & growing brands' },
+    { value: 40, suffix: '+', label: 'Logo Designs', sub: 'Custom marks & typographic monograms' },
+    { value: 100, suffix: '%', label: 'Original Craft', sub: 'Zero templates — built in Procreate' }
   ],
 
   services: [
@@ -206,10 +205,39 @@ window.PORTFOLIO = {
         { src: 'assets/chokoh_cookie_jar.jpg', alt: 'Cookie Therapy jar packaging label', wide: false },
         { src: 'assets/chokoh_snow_jar.jpg', alt: 'Snow Drip jar packaging label', wide: false }
       ]
+    },
+    {
+      slug: 'capient',
+      index: '06',
+      title: 'CAPIENT',
+      role: 'Logo Design & App Icon System',
+      tags: ['Logo Design', 'App Identity', 'Tech'],
+      summary: 'A sharp, geometric monogram and wordmark built for a decision-intelligence mobile app — pairing an isometric faceted C-mark with crisp obsidian-and-mint energy designed to dominate the App Store.',
+      cover: 'assets/case_capient.jpg',
+      accentGlow: 'rgba(32, 201, 132, 0.28)',
+      deliverables: [
+        'Geometric Isometric C-Monogram Mark',
+        'Custom Lowercase Wordmark Lockup',
+        'Rounded App Store Icon System',
+        'Mint Gradient & Dark Contrast Variants',
+        'Mobile App Store Presentation Mockup'
+      ],
+      narrative: [
+        'Capient was designed around clarity, momentum, and smarter decision-making. Rather than relying on generic tech clichés, the symbol constructs a dimensional cube that resolves into a sharp letter C — communicating structure, depth, and forward direction at a single glance.',
+        'Finished in crisp obsidian black against a luminous emerald-to-mint gradient, the mark scales effortlessly from a bold primary lockup down to a standout App Store icon engineered for immediate recognition among top-charting apps.'
+      ],
+      palette: ['#050505', '#1CC880', '#6BF0B4', '#FFFFFF'],
+      gallery: [
+        { src: 'assets/capient_wordmark.jpg', alt: 'Capient geometric wordmark and C-mark lockup', wide: true },
+        { src: 'assets/capient_icon.jpg', alt: 'Capient rounded app icon on obsidian backdrop', wide: false },
+        { src: 'assets/capient_appstore.jpg', alt: 'Capient featured at #1 in App Store Top Charts mockup', wide: false }
+      ]
     }
   ],
 
   logos: [
+    { name: 'Capient', cat: 'Tech / App Identity', src: 'assets/capient_wordmark.jpg' },
+    { name: 'Capient Mark', cat: 'App Icon', src: 'assets/capient_icon.jpg' },
     { name: 'Chokoh', cat: 'Chocolate Spreads', src: 'assets/chokoh_wordmark.jpg' },
     { name: 'Chokoh Symbol', cat: 'Brand Mark', src: 'assets/chokoh_symbol.jpg' },
     { name: 'Hike High', cat: 'Tech / Growth', src: 'assets/logo_hikehigh.jpg' },
@@ -276,7 +304,7 @@ window.PORTFOLIO = {
     },
     {
       title: 'APPROACH',
-      items: ['100% From-Scratch Originals', 'Zero Pre-Made Templates', 'Quiet Luxury to Playful Bold', 'Bilingual (English & Urdu)', 'Production-Ready Delivery']
+      items: ['100% From-Scratch Originals', 'Zero Pre-Made Templates', 'Quiet Luxury to Playful Bold', 'Clear Creative Direction', 'Production-Ready Delivery']
     }
   ]
 };
