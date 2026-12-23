@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Syed Ali Hassan | Brand Identity, Packaging & Visual Designer</title>
+  <meta name="description" content="Portfolio of Syed Ali Hassan (Studio by Syed) — Fine Arts-trained Brand Identity Designer, Packaging Designer, Logo Illustrator, and Visual Artist working hands-on in Procreate." />
+  <meta property="og:title" content="Syed Ali Hassan — Studio by Syed" />
+  <meta property="og:description" content="Quiet luxury to playful expression. Hand-illustrated brand identities, packaging suites, custom logos, and editorial design." />
+  <meta property="og:type" content="website" />
+  <meta name="theme-color" content="#0c0d0a" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Subtle archival paper grain overlay (zero-lag static SVG data URI) -->
+  <div class="paper-grain" aria-hidden="true"></div>
+
+  <!-- Razor-thin antique olive scroll progress indicator -->
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+
+  <!-- Lightweight Custom Cursor (fine pointer desktops only) -->
+  <div class="custom-cursor" id="customCursor" aria-hidden="true"></div>
+  <div class="custom-cursor__label" id="customCursorLabel" aria-hidden="true"></div>
+
+  <!-- Initial Preloader (000 -> 100) -->
+  <div class="page-loader" id="pageLoader" aria-hidden="true">
+    <div class="page-loader__mark">
+      <img src="assets/s_logo_cream.png" alt="Syed Ali Hassan signature mark" />
+    </div>
+    <div class="page-loader__bottom">
+      <span class="page-loader__label">STUDIO BY SYED &mdash; EST. 2026</span>
+      <span class="page-loader__count" id="loaderCount">000</span>
+    </div>
+    <div class="page-loader__wipe" id="loaderWipe"></div>
+  </div>
+
+  <!-- Smooth Route Transition Curtain -->
+  <div class="page-panel" id="pagePanel" aria-hidden="true"></div>
+
+  <!-- Persistent Header / Navbar -->
+  <header class="layout__header" id="siteHeader">
+    <nav class="navbar" aria-label="Primary navigation">
+      <a href="#/" class="navbar__logo" data-route="/" aria-label="Syed Ali Hassan — Home">
+        <img src="assets/s_logo_cream_sm.png" alt="S Signature Logo" class="brand-mark-img" />
+      </a>
+
+      <ul class="navbar__links">
+        <li><a href="#/" class="nav-link rolling-link" data-route="/" data-nav="home">HOME</a></li>
+        <li><a href="#/work" class="nav-link rolling-link" data-route="/work" data-nav="work">WORK</a></li>
+        <li><a href="#/archive" class="nav-link rolling-link" data-route="/archive" data-nav="archive">ARCHIVE</a></li>
+        <li><a href="#/about" class="nav-link rolling-link" data-route="/about" data-nav="about">ABOUT</a></li>
+        <li><a href="#/contact" class="nav-link rolling-link" data-route="/contact" data-nav="contact">CONTACT</a></li>
+      </ul>
+
+      <button type="button" class="navbar__burger" id="burgerBtn" aria-label="Toggle navigation menu" aria-expanded="false">
+        <span></span><span></span>
+      </button>
+    </nav>
+  </header>
+
+  <!-- Mobile / Tablet Full-Screen Antique Olive Overlay Menu -->
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu__head">
+      <img src="assets/s_logo_dark.png" alt="S Signature Logo" class="mobile-menu__logo" />
+      <span class="mobile-menu__tag">STUDIO BY SYED</span>
+    </div>
+    <div class="mobile-menu__inner">
+      <a href="#/" class="mobile-menu__link" data-route="/" data-nav="home">HOME</a>
+      <a href="#/work" class="mobile-menu__link" data-route="/work" data-nav="work">WORK</a>
+      <a href="#/archive" class="mobile-menu__link" data-route="/archive" data-nav="archive">ARCHIVE</a>
+      <a href="#/about" class="mobile-menu__link" data-route="/about" data-nav="about">ABOUT</a>
+      <a href="#/contact" class="mobile-menu__link" data-route="/contact" data-nav="contact">CONTACT</a>
+    </div>
+    <div class="mobile-menu__foot">
+      <a href="mailto:syed.alih@icloud.com">syed.alih@icloud.com</a>
+      <a href="https://instagram.com/studiobysyed" target="_blank" rel="noopener">@STUDIOBYSYED</a>
+    </div>
+  </div>
+
+  <!-- Main Dynamic Application Container -->
+  <main class="layout__main" id="appMain" tabindex="-1"></main>
+
+  <!-- Floating Quick-Menu Signature Dock (appears on scroll) -->
+  <div class="floating-dock" id="floatingDock" aria-label="Quick navigation dock">
+    <button type="button" class="floating-dock__trigger" id="dockTrigger" aria-expanded="false" aria-label="Open quick menu">
+      <img src="assets/s_logo_cream_sm.png" alt="Menu" />
+    </button>
+    <div class="floating-dock__menu" id="dockMenu">
+      <a href="#/" data-route="/" data-nav="home">HOME</a>
+      <a href="#/work" data-route="/work" data-nav="work">WORK</a>
+      <a href="#/archive" data-route="/archive" data-nav="archive">ARCHIVE</a>
+      <a href="#/about" data-route="/about" data-nav="about">ABOUT</a>
+      <a href="#/contact" data-route="/contact" data-nav="contact">CONTACT</a>
+    </div>
+  </div>
+
+  <!-- Toast feedback for copy actions -->
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <!-- Lightbox for Artwork Inspection -->
+  <div class="lightbox" id="lightbox" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Artwork preview">
+    <button type="button" class="lightbox__close" id="lightboxClose" aria-label="Close preview">✕</button>
+    <figure class="lightbox__content">
+      <img id="lightboxImg" src="" alt="" />
+      <figcaption id="lightboxCaption"></figcaption>
+    </figure>
+  </div>
+
+  <!-- Floating Services / Next-Project Thumbnail (desktop only) -->
+  <div class="hover-float" id="hoverFloat" aria-hidden="true">
+    <img id="hoverFloatImg" src="" alt="" />
+  </div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
