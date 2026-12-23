@@ -255,14 +255,14 @@ window.PORTFOLIO = {
   ],
 
   archive: [
-    { title: 'Savory Happy Hour', client: 'Patty Shatty', cat: 'Social Post', src: 'assets/post_happy_hour.jpg' },
-    { title: 'Comfort Food Bliss', client: 'Patty Shatty', cat: 'Social Post', src: 'assets/post_comfort_bliss.jpg' },
-    { title: 'OG Beef', client: 'Patty Shatty', cat: 'Social Post', src: 'assets/post_og_beef.jpg' },
-    { title: 'Scrumptious Fish Burger', client: 'Foodverse', cat: 'Food Photography', src: 'assets/post_fish_burger.jpg' },
-    { title: 'Spiced Moroccan Chicken', client: 'Foodverse', cat: 'Food Photography', src: 'assets/post_moroccan.jpg' },
-    { title: 'Signature Sizzle Bowl', client: 'Foodverse', cat: 'Food Photography', src: 'assets/post_spicy_bowl.jpg' },
-    { title: 'Imagination Is The Only Limit', client: 'Editorial Series', cat: 'Book Cover', src: 'assets/cover_imagination.jpg' },
-    { title: 'Trust The Process', client: 'Botanical Series', cat: 'Book Cover', src: 'assets/cover_trust.jpg' }
+    { title: 'Savory Happy Hour', client: 'Patty Shatty', cat: 'Social Post', src: 'assets/post_happy_hour.jpg?v=6' },
+    { title: 'Comfort Food Bliss', client: 'Patty Shatty', cat: 'Social Post', src: 'assets/post_comfort_bliss.jpg?v=6' },
+    { title: 'OG Beef', client: 'Patty Shatty', cat: 'Social Post', src: 'assets/post_og_beef.jpg?v=6' },
+    { title: 'Scrumptious Fish Burger', client: 'Foodverse', cat: 'Food Photography', src: 'assets/post_fish_burger.jpg?v=6' },
+    { title: 'Spiced Moroccan Chicken', client: 'Foodverse', cat: 'Food Photography', src: 'assets/post_moroccan.jpg?v=6' },
+    { title: 'Signature Sizzle Bowl', client: 'Foodverse', cat: 'Food Photography', src: 'assets/post_spicy_bowl.jpg?v=6' },
+    { title: 'Imagination Is The Only Limit', client: 'Editorial Series', cat: 'Book Cover', src: 'assets/cover_imagination.jpg?v=6' },
+    { title: 'Trust The Process', client: 'Botanical Series', cat: 'Book Cover', src: 'assets/cover_trust.jpg?v=6' }
   ],
 
   education: [
