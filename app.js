@@ -147,8 +147,8 @@
 
   /* ================= VIEW: HOME ================= */
   function viewHome() {
-    const marqueeLogosA = [...DATA.logos.slice(0, 6), ...DATA.logos.slice(0, 6), ...DATA.logos.slice(0, 6)];
-    const marqueeLogosB = [...DATA.logos.slice(6), ...DATA.logos.slice(6), ...DATA.logos.slice(6)];
+    const marqueeLogosA = [...DATA.logos.slice(0, 7), ...DATA.logos.slice(0, 7), ...DATA.logos.slice(0, 7)];
+    const marqueeLogosB = [...DATA.logos.slice(7), ...DATA.logos.slice(7), ...DATA.logos.slice(7)];
 
     const featuredCards = DATA.caseStudies
       .map(
@@ -195,7 +195,7 @@
 
     return `
       <div class="page-surface">
-        <!-- Hero: Typography Left + Signature 'S' Emblem Plate Right (Zero Face) -->
+        <!-- Hero: Centered Editorial Hierarchy (Zero Featured Logo/Face) -->
         <section class="hero" aria-label="Introduction">
           <div class="hero__content">
             <p class="hero__kicker hero-enter">Syed Ali Hassan &middot; ${DATA.owner.year}</p>
@@ -210,23 +210,6 @@
             <div class="hero__actions hero-enter hero-enter--d3">
               <a href="#/work" data-route="/work" class="pill-btn pill-btn--solid rolling-link">${rollingText('EXPLORE WORK →')}</a>
               <a href="#/contact" data-route="/contact" class="pill-btn rolling-link">${rollingText('INQUIRE')}</a>
-            </div>
-          </div>
-
-          <!-- Monumental Signature 'S' Plate with Olive Brush Spotlight -->
-          <div class="hero__sigil-wrap hero-enter hero-enter--d2" id="heroSigil" data-cursor-label="Studio Mark">
-            <span class="sigil-corner-b" aria-hidden="true"></span>
-            <div class="sigil-caption-top">
-              <span>NO. 01</span>
-              <span>SIGNATURE MARK</span>
-            </div>
-            <div class="sigil-stage">
-              <img class="sigil-logo-base" src="${DATA.owner.logoCream}" alt="Syed Ali Hassan signature S logo" />
-              <img class="sigil-logo-olive" src="${DATA.owner.logoOlive}" alt="" aria-hidden="true" />
-            </div>
-            <div class="sigil-caption-bot">
-              <span>STUDIO BY SYED</span>
-              <span>PROCREATE ORIGINAL</span>
             </div>
           </div>
 
@@ -503,21 +486,10 @@
     return `
       <div class="page-surface">
         <section class="about-hero">
-          <div>
+          <div style="max-width:960px;">
             <p class="eyebrow">About &middot; Artist / Designer</p>
             <h1 class="subpage-h1">SYED ALI<br />HASSAN</h1>
             <p class="subpage-lead">Bilingual in English &amp; Urdu. Grounded in Fine Arts. Building original brand worlds from scratch in Procreate.</p>
-          </div>
-          <div class="colophon-plate reveal-up is-in" aria-label="Studio by Syed signature emblem">
-            <div class="colophon-plate__top">
-              <span>ARCHIVE EDITION</span>
-              <span>EST. ${DATA.owner.year}</span>
-            </div>
-            <img src="${DATA.owner.logoCream}" alt="Syed Ali Hassan signature S logo" class="colophon-plate__logo" />
-            <div class="colophon-plate__bot">
-              <span>STUDIO BY SYED</span>
-              <span>EN / اردو</span>
-            </div>
           </div>
         </section>
 

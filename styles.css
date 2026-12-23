@@ -701,28 +701,30 @@ img {
 }
 
 /* =========================================================
-   HOME: HERO SECTION (Signature 'S' Centerpiece — No Face)
+   HOME: HERO SECTION (Centered Editorial Hierarchy — No Sigil)
    ========================================================= */
 .hero {
   position: relative;
-  min-height: 96vh;
-  padding: clamp(118px, 13vw, 156px) var(--pad-x) clamp(70px, 8vw, 110px);
-  display: grid;
-  grid-template-columns: 1.12fr 0.88fr;
+  min-height: 94vh;
+  padding: clamp(128px, 14vw, 176px) var(--pad-x) clamp(92px, 10vw, 128px);
+  display: flex;
+  flex-direction: column;
   align-items: center;
-  gap: clamp(32px, 5vw, 72px);
+  justify-content: center;
   overflow: hidden;
   background:
-    radial-gradient(58% 72% at 78% 58%, rgba(148, 163, 77, 0.20), rgba(148, 163, 77, 0.04) 50%, transparent 72%),
-    radial-gradient(120% 95% at 22% 112%, rgba(61, 69, 30, 0.28), transparent 58%),
+    radial-gradient(56% 62% at 50% 48%, rgba(148, 163, 77, 0.16), rgba(148, 163, 77, 0.03) 52%, transparent 74%),
+    radial-gradient(120% 95% at 50% 114%, rgba(61, 69, 30, 0.28), transparent 58%),
     var(--bg);
 }
 
 .hero__content {
   display: flex;
   flex-direction: column;
-  align-items: flex-end;
+  align-items: center;
   justify-content: center;
+  text-align: center;
+  max-width: 1120px;
   position: relative;
   z-index: 3;
 }
@@ -730,19 +732,19 @@ img {
 .hero__kicker {
   font-size: 12px;
   font-weight: 600;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.26em;
   text-transform: uppercase;
   color: var(--accent-soft);
-  margin-bottom: 18px;
+  margin-bottom: 22px;
 }
 
 .hero__title {
   font-family: var(--font-display);
-  font-size: clamp(3.8rem, min(8.6vw, 14vh), 7.8rem);
-  line-height: 0.90;
+  font-size: clamp(3.9rem, min(10vw, 15.2vh), 9.2rem);
+  line-height: 0.89;
   letter-spacing: -0.01em;
   color: var(--text-pure);
-  text-align: right;
+  text-align: center;
   text-transform: uppercase;
 }
 
@@ -755,37 +757,41 @@ img {
 }
 
 .hero__desc-line {
-  margin-top: 22px;
+  margin-top: 26px;
   font-family: var(--font-serif);
   font-style: italic;
-  font-size: clamp(19px, 1.8vw, 25px);
+  font-size: clamp(20px, 2vw, 27px);
   color: var(--text-soft);
-  text-align: right;
-  max-width: 460px;
+  text-align: center;
+  max-width: 600px;
+  line-height: 1.4;
 }
 
 .hero__actions {
-  margin-top: 30px;
+  margin-top: 34px;
   display: flex;
   flex-wrap: wrap;
-  justify-content: flex-end;
-  gap: 12px;
+  justify-content: center;
+  gap: 14px;
 }
 
 .hero__meta {
   position: absolute;
-  left: var(--pad-x);
-  bottom: clamp(38px, 4.5vw, 56px);
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: clamp(36px, 4.5vw, 54px);
   display: flex;
   align-items: center;
+  justify-content: center;
   gap: 16px;
   z-index: 3;
+  white-space: nowrap;
 }
 
 .hero__handle {
   font-size: 13px;
   font-weight: 600;
-  letter-spacing: 0.14em;
+  letter-spacing: 0.16em;
   color: var(--text-pure);
   transition: color 0.2s ease;
 }
@@ -1908,15 +1914,14 @@ img {
 }
 
 /* =========================================================
-   ABOUT PAGE: ARCHIVAL MONOGRAM PLATE (NO FACE)
+   ABOUT PAGE: PURE EDITORIAL TEXT (NO LOGO PLATE / NO FACE)
    ========================================================= */
 .about-hero {
-  padding: clamp(124px, 13vw, 174px) var(--pad-x) clamp(52px, 6.5vw, 92px);
-  display: grid;
-  grid-template-columns: 1.25fr 0.75fr;
-  gap: clamp(28px, 5vw, 72px);
-  align-items: center;
-  background: radial-gradient(70% 70% at 86% 42%, rgba(148, 163, 77, 0.18), transparent 68%);
+  padding: clamp(128px, 14vw, 184px) var(--pad-x) clamp(56px, 7vw, 96px);
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  background: radial-gradient(62% 66% at 22% 40%, rgba(148, 163, 77, 0.16), transparent 68%);
 }
 
 .colophon-plate {
@@ -2432,9 +2437,11 @@ img {
     position: relative;
     left: auto;
     bottom: auto;
+    transform: none;
     justify-content: center;
     flex-wrap: wrap;
     text-align: center;
+    margin-top: 32px;
   }
   .hero__sigil-wrap {
     order: -1;
@@ -2470,4 +2477,22 @@ img {
     border-bottom: 1px solid var(--border);
   }
   .stat-cell:last-child { border-bottom: none; }
+}
+
+/* Monumental full-width feature card when case-grid has an odd count (e.g., 5 case studies) */
+@media (min-width: 821px) {
+  .case-grid > .case-card:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+    display: grid;
+    grid-template-columns: 1.25fr 0.75fr;
+    align-items: stretch;
+  }
+  .case-grid > .case-card:last-child:nth-child(odd) .case-card__media {
+    aspect-ratio: auto;
+    min-height: 360px;
+  }
+  .case-grid > .case-card:last-child:nth-child(odd) .case-card__body {
+    justify-content: center;
+    padding: clamp(28px, 3.6vw, 48px);
+  }
 }

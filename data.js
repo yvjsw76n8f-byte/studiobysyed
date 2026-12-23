@@ -24,8 +24,8 @@ window.PORTFOLIO = {
   },
 
   stats: [
-    { value: 4, suffix: '+', label: 'Brand Worlds', sub: 'Full identity & packaging suites' },
-    { value: 12, suffix: '+', label: 'Custom Logos', sub: 'Hand-drawn marks & monograms' },
+    { value: 5, suffix: '+', label: 'Brand Worlds', sub: 'Full identity & packaging suites' },
+    { value: 14, suffix: '+', label: 'Custom Logos', sub: 'Hand-drawn marks & monograms' },
     { value: 100, suffix: '%', label: 'Original Craft', sub: 'Zero templates — built in Procreate' },
     { value: 2, suffix: '', label: 'Languages', sub: 'Bilingual in English & Urdu' }
   ],
@@ -173,10 +173,45 @@ window.PORTFOLIO = {
         { src: 'assets/vel_wordmark.jpg', alt: 'Veloura ribbon wordmark', wide: false },
         { src: 'assets/vel_monogram.jpg', alt: 'Veloura V monogram', wide: false }
       ]
+    },
+    {
+      slug: 'chokoh',
+      index: '05',
+      title: 'CHOKOH',
+      role: 'Brand Identity, Symbol & Packaging Labels',
+      tags: ['Confectionery', 'Packaging', 'Wordmark'],
+      summary: 'An indulgent artisanal chocolate spread identity featuring a sculpted cream wordmark, cacao-bean & leaf symbol, and three flavor jar label systems: Nutty Affair, Cookie Therapy, and Snow Drip.',
+      cover: 'assets/case_chokoh.jpg',
+      accentGlow: 'rgba(138, 86, 48, 0.34)',
+      deliverables: [
+        'Custom Hand-Drawn Chokoh Wordmark',
+        'Cacao Bean & Leaf Brand Symbol',
+        'Nutty Affair (Hazelnut Chocolate) Jar Label',
+        'Cookie Therapy (Cookies & Cream) Jar Label',
+        'Snow Drip (White Chocolate) Jar Label',
+        'Splash Campaign Product Direction'
+      ],
+      narrative: [
+        'Chokoh pairs tactile warmth with bold shelf personality. Its rounded ivory wordmark is crafted to sit organically against dark cocoa dust, accompanied by a compact twin cacao-bean and leaf symbol designed to stamp cleanly above every jar label.',
+        'The packaging system spans three distinct spread flavors anchored by gold-capped glass jars, expressive ribbon swirls, and bespoke hand-lettered flavor titles — deep espresso brown for Nutty Affair, toasted biscuit-cream for Cookie Therapy, and cool frost-blue for Snow Drip.'
+      ],
+      palette: ['#2B1B12', '#5C3B24', '#E5D3B3', '#89B4D8'],
+      gallery: [
+        { src: 'assets/chokoh_wordmark.jpg', alt: 'Chokoh wordmark on dark cocoa texture', wide: true },
+        { src: 'assets/chokoh_symbol.jpg', alt: 'Chokoh cacao bean and leaf symbol', wide: false },
+        { src: 'assets/chokoh_nutty_splash.jpg', alt: 'Nutty Affair chocolate spread campaign visual', wide: false },
+        { src: 'assets/chokoh_cookie_splash.jpg', alt: 'Cookie Therapy cookies and cream campaign visual', wide: false },
+        { src: 'assets/chokoh_snow_splash.jpg', alt: 'Snow Drip white chocolate campaign visual', wide: false },
+        { src: 'assets/chokoh_nutty_jar.jpg', alt: 'Nutty Affair jar packaging label', wide: false },
+        { src: 'assets/chokoh_cookie_jar.jpg', alt: 'Cookie Therapy jar packaging label', wide: false },
+        { src: 'assets/chokoh_snow_jar.jpg', alt: 'Snow Drip jar packaging label', wide: false }
+      ]
     }
   ],
 
   logos: [
+    { name: 'Chokoh', cat: 'Chocolate Spreads', src: 'assets/chokoh_wordmark.jpg' },
+    { name: 'Chokoh Symbol', cat: 'Brand Mark', src: 'assets/chokoh_symbol.jpg' },
     { name: 'Hike High', cat: 'Tech / Growth', src: 'assets/logo_hikehigh.jpg' },
     { name: 'Hike High Mark', cat: 'Monogram', src: 'assets/logo_hikehigh_mark.jpg' },
     { name: 'Orion', cat: 'Futuristic Wordmark', src: 'assets/logo_orion.jpg' },
